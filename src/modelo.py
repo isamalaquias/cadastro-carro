@@ -1,9 +1,22 @@
 from database import conectar
 
-#Alteração de Teste
 
-#def criar_modelo(nome, id_marca):
-#Fazendo uma alteração aleatória para testar o commit
+def criar_modelo(nome, id_marca):
+    conn = conectar()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO modelo(nome, id_marca)
+        VALUES (%s, %s)
+        """,
+        (nome, id_marca)
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
 
 
 def listar_modelos():
@@ -48,4 +61,19 @@ def atualizar_modelo(id, nome, id_marca):
     conn.close()
 
 
-#def excluir_modelo(id):
+def excluir_modelo(id):
+    conn = conectar()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        DELETE FROM modelo
+        WHERE id = %s
+        """,
+        (id,)
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()

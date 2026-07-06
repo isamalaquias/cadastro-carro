@@ -10,6 +10,7 @@ def criar_marca(nome):
     )
 
     conn.commit()
+    cursor.close()
     conn.close()
 
 
@@ -30,9 +31,38 @@ def listar_marcas():
     return dados
 
 
+def atualizar_marca(id, nome):
+    conn = conectar()
+    cursor = conn.cursor()
 
-#def atualizar_marca(id, nome):
+    cursor.execute(
+        """
+        UPDATE marca
+        SET nome = %s
+        WHERE id = %s
+        """,
+        (nome, id)
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
 
 
+def excluir_marca(id):
+    conn = conectar()
+    cursor = conn.cursor()
 
-#def excluir_marca(id):
+    cursor.execute(
+        """
+        DELETE FROM marca
+        WHERE id = %s
+        """,
+        (id,)
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
